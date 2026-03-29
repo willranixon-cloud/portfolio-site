@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will Nixon Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #111;
+    }
+
+    header {
+      background: white;
+      text-align: center;
+      padding: 32px 20px 20px;
+      border-bottom: 1px solid #d9d9d9;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      margin-bottom: 18px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 14px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 6px 4px;
+      color: #222;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav button.active {
+      border-bottom: 2px solid #111;
+      font-weight: bold;
+    }
+
+    .nav-line {
+      max-width: 1000px;
+      margin: 0 auto;
+      border-top: 1px solid #d9d9d9;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 30px 20px 50px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid #dddddd;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.09);
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 18px 18px 12px;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      display: block;
+      background: #dcdcdc;
+    }
+
+    .project-description {
+      padding: 14px 18px 20px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .resume-box,
+    .detail-box {
+      background: white;
+      border: 1px solid #dddddd;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .back-button {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .detail-image {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      display: block;
+      background: #efefef;
+      border-radius: 12px;
+      margin: 12px 0 8px;
+    }
+
+    .detail-video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      background: #000;
+      margin: 12px 0 18px;
+    }
+
+    .detail-text h2 {
+      margin-bottom: 16px;
+      font-size: 2rem;
+    }
+
+    .detail-text p {
+      line-height: 1.7;
+      color: #444;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    .detail-text h3 {
+      margin: 24px 0 12px;
+      font-size: 1.2rem;
+    }
+
+    .detail-text ul {
+      margin-left: 22px;
+      color: #444;
+      line-height: 1.7;
+    }
+    .project-tag {
+      font-size: 0.85rem;
+      color: #444;
+      padding: 0 18px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .resume-page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #dddddd;
+      border-radius: 14px;
+      padding: 36px 42px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .resume-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .resume-header h2 {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .resume-header p {
+      font-size: 1rem;
+      color: #222;
+      line-height: 1.4;
+      margin-bottom: 0;
+    }
+
+    .resume-section {
+      margin-bottom: 18px;
+    }
+
+    .resume-section h3 {
+      font-size: 1.1rem;
+      font-weight: normal;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #222;
+      padding-bottom: 3px;
+      line-height: 1.2;
+    }
+
+    .resume-entry {
+      margin-bottom: 12px;
+    }
+
+    .resume-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .resume-section p,
+    .resume-entry p {
+      line-height: 1.35;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    .resume-section ul,
+    .resume-entry ul {
+      margin: 4px 0 8px 22px;
+      padding-left: 18px;
+      color: #222;
+      line-height: 1.35;
+      list-style-type: disc;
+      list-style-position: outside;
+    }
+
+    .resume-section li,
+    .resume-entry li {
+      margin-bottom: 3px;
+      padding-left: 2px;
+    }
+
+    @media (max-width: 700px) {
+      .resume-page {
+        padding: 24px 20px;
+      }
+
+      .resume-entry-top {
+        flex-direction: column;
+        gap: 0;
+      }
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      nav {
+        gap: 18px;
+      }
+
+      .detail-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Will Nixon</h1>
+    <nav>
+      <button class="tab-button active" onclick="showPage('projects', this)">Projects</button>
+      <button class="tab-button" onclick="showPage('resume', this)">Resume</button>
+    </nav>
+    <div class="nav-line"></div>
+  </header>
+
+  <main>
+    <section id="projects" class="page active">
+      <div class="projects-grid">
+        <div class="project-card" onclick="openProject('turret')">
+          <div class="project-title">Paintball Turret</div>
+          <img class="project-image" src="portfolio-siteimages/Turret.JPG" alt="Paintball Turret image">
+          <div class="project-description">
+            This was my first personal mechatronics project. It featured a pan-and-tilt mechanism, continuous 360-degree motion, and controlled firing. Through this project, I learned the basics of Arduino coding and CAD modeling.
+          </div>
+        </div>
+
+        <div class="project-card" onclick="openProject('kiln')">
+          <div class="project-title">PID Controlled Kiln</div>
+          <img class="project-image" src="portfolio-siteimages/kiln.jpg" alt="PID Controlled Kiln image">
+          <div class="project-description">
+            This project was intended to melt aluminum for at-home casting. The kiln was built from an electric oven and used a PID controller to toggle the heating elements through an SSR.
+          </div>
+        </div>
+
+      <div class="project-card" onclick="openProject('solarKiln')">
+        <div class="project-title">Solar Powered Kiln</div>
+        <div class="project-tag">Undergraduate Research Experience</div>
+        <img class="project-image" src="portfolio-siteimages/Solarkiln.jpeg" alt="Solar Powered Kiln image">
+        <div class="project-description">
+          This project explored using a Fresnel lens powered kiln as a lower-emission approach to firing clay. It combined thermal design, testing, and automated sun tracking.
+        </div>
+      </div>
+
+        <div class="project-card" onclick="openProject('pencil')">
+          <div class="project-title">Custom Engraved Pencil</div>
+          <img class="project-image" src="portfolio-siteimages/pencil.jpeg" alt="Custom Engraved Pencil image">
+          <div class="project-description">
+            This pencil was custom engraved using an SVG of my dad’s handwriting. Two were made, with the original given as a gift to my friend. To complete this project, I designed and 3D-printed a jig to support the pencil in the laser engraver.
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section id="resume" class="page">
+  <div class="resume-page">
+    <div class="resume-header">
+      <h2>William Nixon</h2>
+      <p>will.ra.nixon@gmail.com | (605) 484-3896 | www.linkedin.com/in/will-nixon11 | willnixon.me</p>
+    </div>
+
+    <div class="resume-section">
+      <h3>Education</h3>
+      <div class="resume-entry">
+        <div class="resume-entry-top">
+          <span><strong>University of Denver</strong></span>
+          <span>Expected May 2027</span>
+        </div>
+        <div class="resume-entry-top">
+          <span>Bachelor of Science in Mechanical Engineering</span>
+          <span>GPA: 3.93/4.00</span>
+        </div>
+        <ul>
+          <li>Enrolled in the Honors program</li>
+          <li>Initiated into Tau Beta Pi, an engineering honor society in Junior year (top ⅛ of the engineering class)</li>
+          <li>Relevant coursework: Machine Design, Introduction to Aerospace, Machine Shop, Thermodynamics 1 and 2, Heat transfer, Biomedical Engineering, Intro to SolidWorks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h3>Experience</h3>
+
+      <div class="resume-entry">
+        <div class="resume-entry-top">
+          <span><strong>Materials Engineering Intern, Hydrolyst - Rapid City, SD</strong></span>
+          <span>June 2025 – Aug 2025</span>
+        </div>
+        <ul>
+          <li>Contributed to a provisional patent application for a crutch with a retractable tip with embedded metal spikes to reduce the occurrence of slipping on icy surfaces</li>
+          <li>Designed and built automated roll-to-roll line for patented coating process which uses plasma electrolytic oxidation (PEO) and physical vapor deposition (PVD) coatings</li>
+          <li>Tested lightweight metal / metal ceramic composite body armor systems with various ammunition calibers</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-top">
+          <span><strong>Undergraduate Student Researcher, South Dakota Mines - Rapid City, SD</strong></span>
+          <span>June 2024 – Aug 2024</span>
+        </div>
+        <ul>
+          <li>Constructed, tested and iterated a solar-powered kiln with a goal of 1,000 °C with the constraint of using a Fresnel lens</li>
+          <li>Ran tests for peak temperature reaching an ultimate temperature of 669 °C</li>
+          <li>Attempted to partially automate the firing process with use of an Arduino board and servo motor to track the sun</li>
+          <li>Delivered a cumulative presentation and final report along with weekly updates</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-top">
+          <span><strong>Landscaper and Laborer, Enviroscapes and Sunny Side Farms - Rapid City, SD</strong></span>
+          <span>May 2023 – Aug 2023</span>
+        </div>
+        <ul>
+          <li>Trenched, installed, activated and repaired sprinkler systems</li>
+          <li>Laid sod, planted and removed various plants and trees</li>
+          <li>Performed hardscaping including brick pathways, concrete forming, rebar tying, and pours</li>
+          <li>Fenced pasture for cattle and wired electric fencing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h3>Projects</h3>
+
+      <div class="resume-entry">
+        <p><strong>Paintball Turret</strong></p>
+        <ul>
+          <li>Designed a pan-tilt assembly in CAD for 3D printing that uses stepper motors to aim the paintball gun and a solenoid to fire it.</li>
+          <li>The mechanism was controlled by an Arduino Giga with code that took a user input from a joystick for positioning and firing.</li>
+          <li>It's capable of continuous 360-degree rotation utilizing a slip ring and angles 30 degrees positive and negative.</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <p><strong>PID controlled Kiln (second kiln)</strong></p>
+        <ul>
+          <li>Converted an electric oven into a kiln by adding ceramic insulation, firebrick and refractory mortar; rewired all of the heating elements to optimize current draw (70 A limit)</li>
+          <li>Controlled with a SSR (solid state relay) and PID (proportional-integral-derivative) controller with a thermocouple to control the temperature</li>
+          <li>Intended to melt and cast aluminum using lost PLA casing and for powder coating metal parts</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <p><strong>Custom Engraved Pencil</strong></p>
+        <ul>
+          <li>Imported an SVG of cursive writing into Fusion to generate tool paths for a CNC Laser engraver to follow</li>
+          <li>Modeled an adjustable jig to 3D-printed for the pencil</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="resume-section">
+      <h3>Skills</h3>
+      <p><strong>CAD/CAM:</strong> Proficient with Fusion, experience in SolidWorks</p>
+      <p><strong>Technologies:</strong> Experience with Laser Engraver, 3D printer, Stick and MIG Welder, Arduino, X-ray Diffraction (XRD), Scanning Electron Microscope (SEM), experience with Microsoft Office suite (Outlook, Word, Excel, PowerPoint, OneNote), MatLab</p>
+      <p><strong>Languages:</strong> C++ and Python</p>
+    </div>
+  </div>
+</section>
+
+    <section id="project-detail" class="page">
+      <div class="detail-box">
+        <div class="detail-top">
+          <h2 id="detail-title">Project Title</h2>
+          <button class="back-button" onclick="backToProjects()">Back to Projects</button>
+        </div>
+        <img id="detail-image" class="detail-image" src="" alt="Project detail image">
+        <div class="detail-text" id="detail-text"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const projectData = {
+      turret: {
+        title: 'Paintball Turret',
+        image: 'portfolio-siteimages/Turret.JPG',
+        content: `
+          <p>This turret started as an idea because I wanted to make something that taught me the basics of CAD and incorporated various electronic components. The basic features I wanted it to have included the ability to tilt up and down, fire with the press of a button, and be controllable with a joystick. For the pan-and-tilt mechanism, I took inspiration from [1], where a similar mechanism was used for a DSLR camera. I then sketched the basic design in my notebook. I have found that I enjoy the workflow of researching designs for similar problems, sketching out my solution, and then starting on the CAD design. This process helps me efficiently develop a design that is functional and reduces time spent on the design. The first sketch is shown in Figure 1.</p>
+
+          <img class="detail-image" src="portfolio-siteimages/TurretF1.jpeg" alt="Figure 1">
+          <p>Figure 1: First Sketch of Design</p>
+
+          <p>To design the turret around the paintball gun I had, I looked for models that were already online. I found one that was the exact model I was using [2]. Once this model was imported into Fusion 360, it became much easier to design the mount for the paintball gun. I also modeled the stepper motors and solenoid so the assembly could account for the space that each component would occupy. The rest of the design was then built around the Tippmann mount. Once I believed that each part would function as intended, I 3D-printed it and assembled it. For instances where a designed part did not fit or function properly, adjustments were made and the new component was printed and tested.</p>
+
+          <p>The gears were designed to be herringbone gears. This was because herringbone gears are quieter, mesh more smoothly, and have a higher load capacity than traditional spur gears. The gear teeth engage more gradually, which is responsible for many of these benefits. They were also selected for the added design challenge, and 3D printing is a great tool for making these more complex geometries.</p>
+
+          <p>For the tilt motion of the turret, a NEMA 34 motor was selected. This was chosen because it was able to deliver 9 N·m of torque, which, when combined with the 3:1 gear ratio, was able to position and hold the Tippmann at any angle. To reduce the load on the stepper motor, the axle was positioned as close as possible to the center of mass of the paintball gun assembly. The center of gravity was determined experimentally by hanging the assembly from multiple points and determining where the strings crossed. Figure 2 shows the results of this test, with the larger white strings representing a 20-ounce CO2 canister installed and the yellow string representing a 12-ounce CO2 canister. Figure 3 shows the position of the tilt axis with a section-cut view.</p>
+
+          <img class="detail-image" src="portfolio-siteimages/TurretF2.jpg" alt="Figure 2">
+          <p>Figure 2: Center of Gravity for Paintball gun Assembly</p>
+
+          <img class="detail-image" src="portfolio-siteimages/TurretF3.jpg" alt="Figure 3">
+          <p>Figure 3: Placement of Tilt Axle Shown in Blue</p>
+
+          <p>The trigger was activated with a solenoid, also shown in Figure 3. This allowed rapid firing controlled by the Arduino. The solenoid was attached to the assembly with a 3D-printed part and activated the trigger by pushing a metal “finger” into it.</p>
+
+          <p>To make the turret rotate continuously, a slip ring was used to transmit power to the stepper motor and push-pull solenoid. This prevented wires from twisting excessively and allowed them to be routed away from the gear teeth. Figure 4 shows a section view of how the wires, shown in red, were routed through the middle of the base.</p>
+
+          <img class="detail-image" src="portfolio-siteimages/TurretF4.jpg" alt="Figure 4">
+          <p>Figure 4: Routing of Wires to NEMA 34 and Solenoid</p>
+
+          <p>Once the mechanical design was created, I spent weeks following Arduino tutorials from [3]. This gave me enough of a base understanding to add the electrical components and coding in the Arduino IDE. The turret was plugged into a standard 120 V AC outlet, converted to 30 V DC for the stepper motors, and stepped down again to power the Arduino. I also experimented with adding a laser distance module so the trajectory of the round fired could more accurately hit its target. This was not implemented because winter break ended.</p>
+
+          <p>The video below shows a brief overview of the final product running through its designed functions. The code used in this demo was developed with the help of ChatGPT, and I was able to edit it and change parameters thanks to the significant amount of time I spent following tutorials and building my understanding.</p>
+
+          <video class="detail-video" controls playsinline preload="metadata">
+            <source src="turretdemo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+
+          <p>This project accomplished the initial goals of creating a pan-and-tilt turret that was able to fire on command. The most important goal accomplished was developing my mechanical and electrical design skills. This was my most foundational mechatronics project.</p>
+
+          <p>A future implementation would be adding an object tracking feature. The movement of the turret could also be refined and sped up to track moving objects.</p>
+        `
+      },
+
+      kiln: {
+        title: 'PID Controlled Kiln',
+        image: 'portfolio-siteimages/kiln.jpg',
+        content: `
+          <p>This kiln was inspired by the backyard scientist [1] and was built because I wanted to cast aluminum at home. I acquired an electric oven then stripped out the insulation, heating elements, and interior metal casing. Once those components were removed fire bricks were mortared into place in the bottom and ceramic blankets were placed on the walls, door and ceiling of the oven. Refractory mortar was layered on the ceramic insulation to limit the amount of fibers that would come off into the air.</p>
+
+          <p>To maximize power delivered to the kiln chamber the burner heating elements were used in parallel to heat up the chamber. The resistances of all the heating elements were measured to determine the current draw at 240 V. The measured resistances of the burner elements were between 44-46 ohms, while the oven elements were 16 and 18 ohms.</p>
+
+          <p>To reduce the total resistance of the circuit, all heating elements were placed in parallel as shown in Figure 1 [2]. The peak amperage was calculated to determine the gauge of wire to use in the project.</p>
+
+          <img class="detail-image" src="portfolio-siteimages/KilnF1.jpg" alt="Figure 1">
+          <p>Figure 1: Falstad Simulation of 240 V with Resistances of Heating Elements</p>
+
+          <p>The circuit drew a total of 44.46 A and had an equivalent resistance of 5.4 ohms, corresponding to a power consumption of 10.67 kW. This is below the rated limits of the 50 A breaker, SSR, and 6 gauge copper wire. All connections were securely crimped and wrapped with electrical tape or had high temperature RTV silicone. A safety ground was also added in case a fault energized the kiln’s metal body.</p>
+
+          <p>The Type K thermocouple that was connected to the PID controller was inserted into the kiln’s chamber to track the temperature and maintain target temps. After approximately an hour the kiln was capable of hitting 799 ℃, shown in Figure 2. This exceeded the 660 ℃ target temperature. The aluminum cans volume condensed but never fully melted as shown in Figure 3. This is likely due to the formation of aluminum oxide on the exterior of the cans, which has a melting temperature of 2072 ℃. The fully melted sections are from scraps of pure aluminum, confirming that temperatures of above 660 ℃ were reached. Flux was added in an attempt to help melt the cans, but the results were unsuccessful.</p>
+
+          <img class="detail-image" src="portfolio-siteimages/KilnF2.jpg" alt="Figure 2">
+          <p>Figure 2: Peak Temperature from Electric Heating Elements</p>
+
+          <img class="detail-image" src="portfolio-siteimages/KilnF3.jpg" alt="Figure 3">
+          <p>Figure 3: Condensed Aluminum Cans</p>
+
+          <p>In an attempt to fully melt the aluminum cans, a hole was drilled in the side of the kiln so that a propane torch could be added. This was run with the electric heating elements achieving a temperature of 880 ℃ before multiple heating elements failed.</p>
+
+          <p>Based on these test results, the next step would be to use aluminum scrap rather than aluminum cans, since the scrap should melt completely using only the electric heating elements. This would also reduce the amount of dross produced.</p>
+        `
+      },
+
+      pencil: {
+        title: 'Custom Engraved Pencil',
+        image: 'portfolio-siteimages/pencil.jpeg',
+        content: `
+          <p>I wanted to gift my friend a nice mechanical pencil with a personal touch. The pencil shown is identical except for the engraved name. I asked my dad to hand-draw each name in calligraphy for the engraving.I then converted the handwriting image into an SVG and uploaded it into the laser engraving software, which generated the toolpath.</p>
+
+          <p>To accurately etch the name onto the pencil, I designed a jig in Fusion 360, shown in Figure 1, to hold the pencil during engraving. This project combined digital design and physical fabrication, resulting in a clean engraving of both names.</p>
+
+          <img class="detail-image" src="portfolio-siteimages/PencilF1.jpg" alt="Figure 1">
+          <p>Figure 1: Jig to Hold Pencil in Position for Engraving</p>
+        `
+      },
+solarKiln: {
+  title: 'Solar Powered Kiln',
+  image: 'portfolio-siteimages/Solarkiln.jpeg',
+  content: `
+    <p>This project was focused on creating a solar powered kiln for firing clay and exploring whether concentrated sunlight could be a lower-emission alternative to traditional brick firing. The system used a Fresnel lens, a custom stand, a refractory-lined furnace, and an automated tracking setup to direct sunlight into the kiln.</p>
+
+    <p>Figure 1 shows the solar kiln set up for firing. The kiln was able to reach 669 ℃ during testing, which was enough to show meaningful progress toward firing clay and to identify what parts of the design were working and what needed improvement. A major part of the project was testing different internal coatings and furnace setups to improve heat absorption and raise the maximum internal temperature.</p>
+
+    <img class="detail-image" src="portfolio-siteimages/SolarkilnF1.jpeg" alt="SolarkilnF1">
+    <p>Figure 1: Solar kiln set up for firing</p>
+
+    <p>Figure 2 shows me in front of my presentation at symposium. This project gave me experience with thermal design, mechanical design, testing, and presenting technical work. It was also a good example of taking a research idea through design, fabrication, testing, and communication of results.</p>
+
+    <img class="detail-image" src="portfolio-siteimages/SolarkilnF2.jpeg" alt="SolarkilnF2">
+    <p>Figure 2: Presenting the solar kiln project at symposium</p>
+
+    <p>For a more detailed dive, see the full report: <a href="Final Report Nixon.pdf" target="_blank">Solar Kiln Final Report</a>.</p>
+  `
+},
+    };
+
+    function setActiveNav(pageId) {
+      const buttons = document.querySelectorAll('.tab-button');
+      buttons.forEach(button => button.classList.remove('active'));
+
+      if (pageId === 'projects' || pageId === 'project-detail') {
+        buttons[0].classList.add('active');
+      } else if (pageId === 'resume') {
+        buttons[1].classList.add('active');
+      }
+    }
+
+    function showOnlyPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      setActiveNav(pageId);
+    }
+
+    function showPage(pageId) {
+      showOnlyPage(pageId);
+    }
+
+    function openProject(projectKey) {
+      const project = projectData[projectKey];
+      document.getElementById('detail-title').textContent = project.title;
+      document.getElementById('detail-image').src = project.image;
+      document.getElementById('detail-image').alt = project.title + ' image';
+      document.getElementById('detail-text').innerHTML = project.content;
+      showOnlyPage('project-detail');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToProjects() {
+      showOnlyPage('projects');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
