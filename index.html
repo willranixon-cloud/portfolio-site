@@ -13,7 +13,7 @@
     }
 
     body {
-      background: #f5f5f5;
+      background: #dcdcdc;
       color: #111;
     }
 
@@ -29,6 +29,29 @@
       margin-bottom: 18px;
     }
 
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px;
+      border-top: 1px solid #bdbdbd;
+      margin-top: 40px;
+      color: #333;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-right a {
+      color: #333;
+      text-decoration: none;
+    }
+
+    .footer-right a:hover {
+      text-decoration: underline;
+    }
     nav {
       display: flex;
       justify-content: center;
@@ -112,13 +135,20 @@
       line-height: 1.5;
     }
 
-    .resume-box,
-    .detail-box {
+    .resume-box {
       background: white;
       border: 1px solid #dddddd;
       border-radius: 14px;
       padding: 28px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .detail-box {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
     }
 
     .detail-top {
@@ -144,9 +174,9 @@
       max-height: 500px;
       object-fit: contain;
       display: block;
-      background: #efefef;
+      background: transparent;
       border-radius: 12px;
-      margin: 12px 0 8px;
+      margin: 12px auto 8px;
     }
 
     .detail-video {
@@ -187,6 +217,27 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .figure-caption {
+      color: #777;
+      font-style: italic;
+      text-align: center;
+      margin: 6px 0 18px;
+    }
+
+    .references {
+      margin-top: 18px;
+    }
+
+    .references p {
+      margin-bottom: 8px;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    .references a {
+      color: #444;
+    }
+
     .resume-page {
       max-width: 900px;
       margin: 0 auto;
@@ -262,6 +313,20 @@
       margin-bottom: 3px;
       padding-left: 2px;
     }
+    .home-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .home-link:hover {
+      opacity: 0.8;
+    }
+
+    .project-date {
+      color: #666;
+      font-style: italic;
+      margin-top: 6px;
+    }
 
     @media (max-width: 700px) {
       .resume-page {
@@ -271,6 +336,12 @@
       .resume-entry-top {
         flex-direction: column;
         gap: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -287,12 +358,18 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
-    <h1>Will Nixon</h1>
+    <h1><a href="#" class="home-link" onclick="showOnlyPage('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Will Nixon</a></h1>
     <nav>
       <button class="tab-button active" onclick="showPage('projects', this)">Projects</button>
       <button class="tab-button" onclick="showPage('resume', this)">Resume</button>
@@ -448,9 +525,11 @@
     <section id="project-detail" class="page">
       <div class="detail-box">
         <div class="detail-top">
+        <div>
           <h2 id="detail-title">Project Title</h2>
-          <button class="back-button" onclick="backToProjects()">Back to Projects</button>
+          <p id="detail-date" class="project-date"></p>
         </div>
+      </div>
         <img id="detail-image" class="detail-image" src="" alt="Project detail image">
         <div class="detail-text" id="detail-text"></div>
       </div>
@@ -461,12 +540,13 @@
     const projectData = {
       turret: {
         title: 'Paintball Turret',
+        date: 'December 2024 – January 2025',
         image: 'portfolio-siteimages/Turret.JPG',
         content: `
           <p>This turret started as an idea because I wanted to make something that taught me the basics of CAD and incorporated various electronic components. The basic features I wanted it to have included the ability to tilt up and down, fire with the press of a button, and be controllable with a joystick. For the pan-and-tilt mechanism, I took inspiration from [1], where a similar mechanism was used for a DSLR camera. I then sketched the basic design in my notebook. I have found that I enjoy the workflow of researching designs for similar problems, sketching out my solution, and then starting on the CAD design. This process helps me efficiently develop a design that is functional and reduces time spent on the design. The first sketch is shown in Figure 1.</p>
 
           <img class="detail-image" src="portfolio-siteimages/TurretF1.jpeg" alt="Figure 1">
-          <p>Figure 1: First Sketch of Design</p>
+          <p class="figure-caption">Figure 1: First Sketch of Design</p>
 
           <p>To design the turret around the paintball gun I had, I looked for models that were already online. I found one that was the exact model I was using [2]. Once this model was imported into Fusion 360, it became much easier to design the mount for the paintball gun. I also modeled the stepper motors and solenoid so the assembly could account for the space that each component would occupy. The rest of the design was then built around the Tippmann mount. Once I believed that each part would function as intended, I 3D-printed it and assembled it. For instances where a designed part did not fit or function properly, adjustments were made and the new component was printed and tested.</p>
 
@@ -475,17 +555,17 @@
           <p>For the tilt motion of the turret, a NEMA 34 motor was selected. This was chosen because it was able to deliver 9 N·m of torque, which, when combined with the 3:1 gear ratio, was able to position and hold the Tippmann at any angle. To reduce the load on the stepper motor, the axle was positioned as close as possible to the center of mass of the paintball gun assembly. The center of gravity was determined experimentally by hanging the assembly from multiple points and determining where the strings crossed. Figure 2 shows the results of this test, with the larger white strings representing a 20-ounce CO2 canister installed and the yellow string representing a 12-ounce CO2 canister. Figure 3 shows the position of the tilt axis with a section-cut view.</p>
 
           <img class="detail-image" src="portfolio-siteimages/TurretF2.jpg" alt="Figure 2">
-          <p>Figure 2: Center of Gravity for Paintball gun Assembly</p>
+          <p class="figure-caption">Figure 2: Center of Gravity for Paintball gun Assembly</p>
 
           <img class="detail-image" src="portfolio-siteimages/TurretF3.jpg" alt="Figure 3">
-          <p>Figure 3: Placement of Tilt Axle Shown in Blue</p>
+          <p class="figure-caption">Figure 3: Placement of Tilt Axle Shown in Blue</p>
 
           <p>The trigger was activated with a solenoid, also shown in Figure 3. This allowed rapid firing controlled by the Arduino. The solenoid was attached to the assembly with a 3D-printed part and activated the trigger by pushing a metal “finger” into it.</p>
 
           <p>To make the turret rotate continuously, a slip ring was used to transmit power to the stepper motor and push-pull solenoid. This prevented wires from twisting excessively and allowed them to be routed away from the gear teeth. Figure 4 shows a section view of how the wires, shown in red, were routed through the middle of the base.</p>
 
           <img class="detail-image" src="portfolio-siteimages/TurretF4.jpg" alt="Figure 4">
-          <p>Figure 4: Routing of Wires to NEMA 34 and Solenoid</p>
+          <p class="figure-caption">Figure 4: Routing of Wires to NEMA 34 and Solenoid</p>
 
           <p>Once the mechanical design was created, I spent weeks following Arduino tutorials from [3]. This gave me enough of a base understanding to add the electrical components and coding in the Arduino IDE. The turret was plugged into a standard 120 V AC outlet, converted to 30 V DC for the stepper motors, and stepped down again to power the Arduino. I also experimented with adding a laser distance module so the trajectory of the round fired could more accurately hit its target. This was not implemented because winter break ended.</p>
 
@@ -499,11 +579,18 @@
           <p>This project accomplished the initial goals of creating a pan-and-tilt turret that was able to fire on command. The most important goal accomplished was developing my mechanical and electrical design skills. This was my most foundational mechatronics project.</p>
 
           <p>A future implementation would be adding an object tracking feature. The movement of the turret could also be refined and sped up to track moving objects.</p>
-        `
+                 <h3>References</h3>
+          <div class="references">
+            <p>[1] “3D Printed DSLR Camera Pan Tilt Mount (Arduino/Stepper Driven),” YouTube. [Online]. Available: <a href="https://www.youtube.com/watch?v=uJO7mv4-0PY" target="_blank">https://www.youtube.com/watch?v=uJO7mv4-0PY</a>.</p>
+            <p>[2] C. Sanches, “Tippmann 98 Custom,” GrabCAD, Nov. 20, 2013. [Online]. Available: <a href="https://grabcad.com/library/tippmann-98-custom-1" target="_blank">https://grabcad.com/library/tippmann-98-custom-1</a>.</p>
+            <p>[3] P. McWhorter, “New Arduino Tutorials,” YouTube, playlist. [Online]. Available: <a href="https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-RibttcvK-WBZm8WLEP" target="_blank">https://www.youtube.com/playlist?list=PLGs0VKk2DiYw-L-RibttcvK-WBZm8WLEP</a>.</p>
+          </div>
+          `
       },
 
       kiln: {
         title: 'PID Controlled Kiln',
+        date: 'September 2025 – November 2025',
         image: 'portfolio-siteimages/kiln.jpg',
         content: `
           <p>This kiln was inspired by the backyard scientist [1] and was built because I wanted to cast aluminum at home. I acquired an electric oven then stripped out the insulation, heating elements, and interior metal casing. Once those components were removed fire bricks were mortared into place in the bottom and ceramic blankets were placed on the walls, door and ceiling of the oven. Refractory mortar was layered on the ceramic insulation to limit the amount of fibers that would come off into the air.</p>
@@ -513,26 +600,32 @@
           <p>To reduce the total resistance of the circuit, all heating elements were placed in parallel as shown in Figure 1 [2]. The peak amperage was calculated to determine the gauge of wire to use in the project.</p>
 
           <img class="detail-image" src="portfolio-siteimages/KilnF1.jpg" alt="Figure 1">
-          <p>Figure 1: Falstad Simulation of 240 V with Resistances of Heating Elements</p>
+          <p class="figure-caption">Figure 1: Falstad Simulation of 240 V with Resistances of Heating Elements</p>
 
           <p>The circuit drew a total of 44.46 A and had an equivalent resistance of 5.4 ohms, corresponding to a power consumption of 10.67 kW. This is below the rated limits of the 50 A breaker, SSR, and 6 gauge copper wire. All connections were securely crimped and wrapped with electrical tape or had high temperature RTV silicone. A safety ground was also added in case a fault energized the kiln’s metal body.</p>
 
           <p>The Type K thermocouple that was connected to the PID controller was inserted into the kiln’s chamber to track the temperature and maintain target temps. After approximately an hour the kiln was capable of hitting 799 ℃, shown in Figure 2. This exceeded the 660 ℃ target temperature. The aluminum cans volume condensed but never fully melted as shown in Figure 3. This is likely due to the formation of aluminum oxide on the exterior of the cans, which has a melting temperature of 2072 ℃. The fully melted sections are from scraps of pure aluminum, confirming that temperatures of above 660 ℃ were reached. Flux was added in an attempt to help melt the cans, but the results were unsuccessful.</p>
 
           <img class="detail-image" src="portfolio-siteimages/KilnF2.jpg" alt="Figure 2">
-          <p>Figure 2: Peak Temperature from Electric Heating Elements</p>
+          <p class="figure-caption">Figure 2: Peak Temperature from Electric Heating Elements</p>
 
           <img class="detail-image" src="portfolio-siteimages/KilnF3.jpg" alt="Figure 3">
-          <p>Figure 3: Condensed Aluminum Cans</p>
+          <p class="figure-caption">Figure 3: Condensed Aluminum Cans</p>
 
           <p>In an attempt to fully melt the aluminum cans, a hole was drilled in the side of the kiln so that a propane torch could be added. This was run with the electric heating elements achieving a temperature of 880 ℃ before multiple heating elements failed.</p>
 
           <p>Based on these test results, the next step would be to use aluminum scrap rather than aluminum cans, since the scrap should melt completely using only the electric heating elements. This would also reduce the amount of dross produced.</p>
-        `
+                  <h3>References</h3>
+          <div class="references">
+            <p>[1] “Turn an Old Oven into a Kiln,” YouTube. [Online]. Available: <a href="https://www.youtube.com/watch?v=lMi1P-J-nmY&t=65s" target="_blank">https://www.youtube.com/watch?v=lMi1P-J-nmY&t=65s</a>.</p>
+            <p>[2] “Circuit Simulator,” Falstad. [Online]. Available: <a href="https://www.falstad.com/circuit/circuitjs.html" target="_blank">https://www.falstad.com/circuit/circuitjs.html</a>.</p>
+          </div>
+          `
       },
 
       pencil: {
         title: 'Custom Engraved Pencil',
+        date: 'November 2024',
         image: 'portfolio-siteimages/pencil.jpeg',
         content: `
           <p>I wanted to gift my friend a nice mechanical pencil with a personal touch. The pencil shown is identical except for the engraved name. I asked my dad to hand-draw each name in calligraphy for the engraving.I then converted the handwriting image into an SVG and uploaded it into the laser engraving software, which generated the toolpath.</p>
@@ -540,11 +633,12 @@
           <p>To accurately etch the name onto the pencil, I designed a jig in Fusion 360, shown in Figure 1, to hold the pencil during engraving. This project combined digital design and physical fabrication, resulting in a clean engraving of both names.</p>
 
           <img class="detail-image" src="portfolio-siteimages/PencilF1.jpg" alt="Figure 1">
-          <p>Figure 1: Jig to Hold Pencil in Position for Engraving</p>
+          <p class="figure-caption">Figure 1: Jig to Hold Pencil in Position for Engraving</p>
         `
       },
 solarKiln: {
   title: 'Solar Powered Kiln',
+  date: 'June 2024 – August 2024',
   image: 'portfolio-siteimages/Solarkiln.jpeg',
   content: `
     <p>This project was focused on creating a solar powered kiln for firing clay and exploring whether concentrated sunlight could be a lower-emission alternative to traditional brick firing. The system used a Fresnel lens, a custom stand, a refractory-lined furnace, and an automated tracking setup to direct sunlight into the kiln.</p>
@@ -552,12 +646,12 @@ solarKiln: {
     <p>Figure 1 shows the solar kiln set up for firing. The kiln was able to reach 669 ℃ during testing, which was enough to show meaningful progress toward firing clay and to identify what parts of the design were working and what needed improvement. A major part of the project was testing different internal coatings and furnace setups to improve heat absorption and raise the maximum internal temperature.</p>
 
     <img class="detail-image" src="portfolio-siteimages/SolarkilnF1.jpeg" alt="SolarkilnF1">
-    <p>Figure 1: Solar kiln set up for firing</p>
+    <p class="figure-caption">Figure 1: Solar kiln set up for firing</p>
 
     <p>Figure 2 shows me in front of my presentation at symposium. This project gave me experience with thermal design, mechanical design, testing, and presenting technical work. It was also a good example of taking a research idea through design, fabrication, testing, and communication of results.</p>
 
     <img class="detail-image" src="portfolio-siteimages/SolarkilnF2.jpeg" alt="SolarkilnF2">
-    <p>Figure 2: Presenting the solar kiln project at symposium</p>
+    <p class="figure-caption">Figure 2: Presenting the solar kiln project at symposium</p>
 
     <p>For a more detailed dive, see the full report: <a href="Final Report Nixon.pdf" target="_blank">Solar Kiln Final Report</a>.</p>
   `
@@ -589,6 +683,7 @@ solarKiln: {
     function openProject(projectKey) {
       const project = projectData[projectKey];
       document.getElementById('detail-title').textContent = project.title;
+      document.getElementById('detail-date').textContent = project.date;
       document.getElementById('detail-image').src = project.image;
       document.getElementById('detail-image').alt = project.title + ' image';
       document.getElementById('detail-text').innerHTML = project.content;
@@ -601,5 +696,12 @@ solarKiln: {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
+  <footer>
+    <div class="footer-left">Will Nixon</div>
+    <div class="footer-right">
+      <a href="#" onclick="showOnlyPage('projects'); window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Projects</a>
+      <a href="#" onclick="showOnlyPage('resume'); window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">Resume</a>
+    </div>
+  </footer>
 </body>
 </html>
